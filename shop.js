@@ -402,28 +402,43 @@
     node.innerHTML = '';
     if (!items.length) { node.appendChild(el('p', { 'class': 'empty' }, 'New pieces coming soon.')); return; }
     var track = el('div', { 'class': 'carousel-track', role: 'list', 'aria-label': label });
-    items.forEach(function (p) { var li = el('div', { role: 'listitem', 'class': 'carousel-item' }); li.appendChild(card(p)); track.appendChild(li); });
+    var n = items.length, loop = n > 4;
+    // For a seamless loop the set is rendered three times; only the middle set is exposed to screen readers.
+    (loop ? [0, 1, 2] : [1]).forEach(function (copy) {
+      items.forEach(function (p) {
+        var li = el('div', { role: 'listitem', 'class': 'carousel-item' });
+        if (copy !== 1) { li.setAttribute('aria-hidden', 'true'); li.setAttribute('inert', ''); }
+        li.appendChild(card(p)); track.appendChild(li);
+      });
+    });
     var prev = el('button', { type: 'button', 'class': 'carousel-arrow prev', 'aria-label': 'Previous ' + label }, '‹');
     var next = el('button', { type: 'button', 'class': 'carousel-arrow next', 'aria-label': 'Next ' + label }, '›');
+    function itemW() {
+      var item = track.querySelector('.carousel-item');
+      return item.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    }
+    function jump(left) { track.style.scrollSnapType = 'none'; track.scrollLeft = left; track.offsetWidth; track.style.scrollSnapType = ''; }
+    function recenter() {
+      if (!loop) return;
+      var set = n * itemW();
+      if (track.scrollLeft < set * 0.5) jump(track.scrollLeft + set);
+      else if (track.scrollLeft > set * 1.5) jump(track.scrollLeft - set);
+    }
     function step(dir) {
-      var item = track.querySelector('.carousel-item'); if (!item) return;
-      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      var w = item.getBoundingClientRect().width + gap;
-      var max = track.scrollWidth - track.clientWidth;
-      var target;
-      if (dir > 0 && track.scrollLeft >= max - 4) target = 0;            // at the end: back to the front
-      else if (dir < 0 && track.scrollLeft <= 4) target = max;           // at the front: jump to the end
+      recenter();
+      var w = itemW(), max = track.scrollWidth - track.clientWidth, target;
+      if (loop) target = (Math.round(track.scrollLeft / w) + dir) * w;
+      else if (dir > 0 && track.scrollLeft >= max - 4) target = 0;
+      else if (dir < 0 && track.scrollLeft <= 4) target = max;
       else target = Math.min(max, Math.max(0, (Math.round(track.scrollLeft / w) + dir) * w));
       track.scrollTo({ left: target, behavior: 'smooth' });
     }
     prev.onclick = function () { step(-1); }; next.onclick = function () { step(1); };
-    function upd() {
-      var fits = track.scrollWidth <= track.clientWidth + 4;
-      prev.hidden = next.hidden = fits;
-    }
-    track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+    var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(recenter, 140); }, { passive: true });
+    function upd() { var fits = !loop && track.scrollWidth <= track.clientWidth + 4; prev.hidden = next.hidden = fits; }
+    window.addEventListener('resize', function () { upd(); if (loop) jump(n * itemW()); });
     node.appendChild(prev); node.appendChild(track); node.appendChild(next);
-    setTimeout(upd, 50);
+    requestAnimationFrame(function () { if (loop) jump(n * itemW()); upd(); });
   }
 
   /* ----- homepage ----- */
