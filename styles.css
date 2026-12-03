@@ -518,3 +518,46 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--ink); outli
   .nav-dd:hover .dd-panel { display: none; }
   .nav-dd.open .dd-panel { display: block; }
 }
+
+/* About photo: transparent cutout with hand-drawn doodles around it */
+.about-photo { background: none; overflow: visible; position: relative; display: block; flex: 0 0 420px; max-width: 420px; width: 100%; padding: 0; border-radius: 0; }
+.about-photo .about-portrait { position: relative; z-index: 1; display: block; width: 50%; height: auto; max-height: none; margin: 0 auto; }
+.about-photo .doodle { position: absolute; height: auto; max-height: none; z-index: 0; pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(31,58,95,.55)) drop-shadow(0 3px 6px rgba(35,34,26,.25)); }
+@media (max-width: 760px) { .about-photo { flex-basis: 100%; max-width: 360px; margin: 0 auto; } }
+
+/* ===== Dec 3: homepage carousels + embroidered bundle patch ===== */
+.carousel-arrow[hidden] { display: none; }
+.carousel-lg .carousel-track { grid-auto-columns: calc((100% - 2 * 24px) / 3); gap: 24px; }
+.carousel-lg .product-title { font-size: 19px; }
+@media (max-width: 760px) { .carousel-lg .carousel-track { grid-auto-columns: 82%; } .carousel-arrow { display: flex; width: 36px; height: 36px; } .carousel-arrow.prev { left: -6px; } .carousel-arrow.next { right: -6px; } }
+
+.hero-photo-band { position: relative; }
+.bundle-patch { position: absolute; left: clamp(16px, 3vw, 44px); bottom: clamp(16px, 3vw, 40px); z-index: 3; display: flex; align-items: center; text-decoration: none; color: var(--cream);
+  width: 168px; height: 168px; border-radius: 84px; transition: width .35s ease, border-radius .35s ease; }
+.patch-face { position: relative; flex: 0 0 168px; width: 168px; height: 168px; border-radius: 50%;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.07) 0 2px, transparent 2px 4px),
+    radial-gradient(circle at 35% 30%, #8d4a5b, var(--berry) 60%, #5e2c39);
+  box-shadow: 0 0 0 5px var(--ochre), 0 0 0 7px #8a6a2c, 0 8px 22px rgba(0,0,0,.45), inset 0 0 0 7px var(--berry), inset 0 0 0 8px rgba(245,241,232,.0);
+  transition: transform .35s ease; }
+.patch-face::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 2px dashed rgba(245,241,232,.75); }
+.patch-face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.patch-arc { font: 600 11.5px var(--sans); letter-spacing: .1em; text-transform: uppercase; fill: var(--cream); paint-order: stroke; stroke: rgba(0,0,0,.25); stroke-width: .6px; }
+.patch-mid { font: 500 22px var(--serif); fill: #F3D9A0; paint-order: stroke; stroke: rgba(0,0,0,.3); stroke-width: .8px; }
+.patch-more { overflow: hidden; max-width: 0; opacity: 0; display: flex; flex-direction: column; gap: 8px; padding: 0; font-size: 14px; line-height: 1.5; color: var(--text); transition: max-width .35s ease, opacity .25s ease .05s, padding .35s ease; }
+.patch-more strong { font-family: var(--serif); font-weight: 500; font-size: 20px; color: var(--berry); white-space: nowrap; }
+.patch-cta { font-weight: 500; color: var(--ink); white-space: nowrap; }
+.bundle-patch:hover, .bundle-patch:focus-visible { width: 500px; background: var(--cream); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.bundle-patch:hover .patch-face, .bundle-patch:focus-visible .patch-face { transform: rotate(-8deg); }
+.bundle-patch:hover .patch-more, .bundle-patch:focus-visible .patch-more { max-width: 320px; opacity: 1; padding: 0 22px 0 18px; }
+.bundle-patch:focus-visible { outline: 3px solid var(--ochre); outline-offset: 4px; }
+.patch-more span { min-width: 280px; }
+@media (max-width: 760px) {
+  .bundle-patch, .patch-face { width: 120px; height: 120px; flex-basis: 120px; }
+  .bundle-patch:hover, .bundle-patch:focus-visible { width: min(92vw, 420px); }
+  .patch-more span { min-width: 220px; }
+  .patch-more { font-size: 13px; }
+}
+@media (hover: none) { .bundle-patch:hover { width: 120px; background: none; box-shadow: none; } .bundle-patch:hover .patch-more { max-width: 0; opacity: 0; padding: 0; } }

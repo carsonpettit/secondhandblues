@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261124b">
+<link rel="stylesheet" href="styles.css?v=20261203a">
 </head>
 <body class="home">
 <header class="site-header">
@@ -45,42 +45,45 @@
   <div class="hero-overlay">
     <h1 class="sr-only">Second Hand Blues</h1>
     <img class="hero-logo-img" src="logo-hero.png" alt="Second Hand Blues" width="1800" height="690">
-    <p class="hero-tagline">Curated vintage and thrifted clothing <span aria-hidden="true">&middot;</span> personal style bundles</p>
+    <p class="hero-tagline">Curated vintage and thrifted clothing</p>
     <div class="hero-actions">
       <a class="btn btn-cream" href="shop.html">Shop the collection</a>
-      <a class="btn btn-outline" href="bundles.html">Get a style bundle</a>
     </div>
   </div>
+  <a class="bundle-patch" href="bundles.html" aria-label="Want me to thrift for you? Get a personal style bundle">
+    <span class="patch-face" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <defs><path id="patchTop" d="M27,104 a73,73 0 1,1 146,0"/><path id="patchBot" d="M33,104 a67,67 0 0,0 134,0"/></defs>
+        <text class="patch-arc"><textPath href="#patchTop" startOffset="50%" text-anchor="middle">Want me to thrift for you?</textPath></text>
+        <text class="patch-mid" x="100" y="98" text-anchor="middle">Personal</text>
+        <text class="patch-mid" x="100" y="124" text-anchor="middle">style bundles</text>
+        <text class="patch-arc"><textPath href="#patchBot" startOffset="50%" text-anchor="middle">&#9733; just for you &#9733;</textPath></text>
+      </svg>
+    </span>
+    <span class="patch-more">
+      <strong>Personal style bundles</strong>
+      <span>Send me your inspo, sizes and budget. I'll hand-pick a set of secondhand pieces that fit your style, so you can shop sustainably without digging through the thrift for hours.</span>
+      <span class="patch-cta">See bundle options &rarr;</span>
+    </span>
+  </a>
 </section>
 
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Shop the winter look</h2><a href="shop.html?season=Winter">View all</a></div>
-    <div class="carousel" data-carousel="winter"></div>
+    <div class="carousel carousel-lg" data-carousel="winter"></div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="section-head"><h2>New arrivals</h2><a href="shop.html">View all</a></div>
+    <div class="carousel" id="newFinds"></div>
   </div>
 </section>
 
 <section class="section section-tight">
   <div class="wrap" id="categoryCarousels"></div>
-</section>
-
-<section class="section section-tight">
-  <div class="wrap">
-    <div class="section-head"><h2>New finds</h2><a href="shop.html">View all</a></div>
-    <p class="section-sub">The newest additions to the shop.</p>
-    <div class="product-grid" id="newFinds"></div>
-  </div>
-</section>
-
-<section class="section section-tight">
-  <div class="wrap"><div class="split split-solo">
-    <div class="split-copy">
-      <p class="eyebrow" style="color: var(--berry);">Style bundles</p>
-      <h2>Want to shop sustainably without digging through the thrift for hours?</h2>
-      <p>Let me do it for you! Send me your inspo and sizes, pick a bundle, and I'll hand-pick a set of secondhand pieces just for you.</p>
-      <a class="btn btn-ink" href="bundles.html">Start your bundle</a>
-    </div>
-  </div></div>
 </section>
 </main>
 <footer class="site-footer">
@@ -88,7 +91,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <img src="logo-line.png" alt="Second Hand Blues" width="2400" height="268">
-        <p>Curated vintage and thrifted clothing and personal style bundles, hand-picked since 2024.</p>
+        <p>Curated vintage and thrifted clothing, hand-sourced since 2024.</p>
       </div>
       <nav class="footer-col" aria-label="Site">
         <a href="shop.html">Shop</a>
@@ -99,7 +102,7 @@
     <div class="footer-bottom">&copy; 2026 Second Hand Blues</div>
   </div>
 </footer>
-<script src="shop.js?v=20261124b"></script>
+<script src="shop.js?v=20261203a"></script>
 <script>SHB.mountHome();</script>
 </body>
 </html>

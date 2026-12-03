@@ -409,13 +409,17 @@
       var item = track.querySelector('.carousel-item'); if (!item) return;
       var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       var w = item.getBoundingClientRect().width + gap;
-      var i = Math.round(track.scrollLeft / w) + dir;
-      track.scrollTo({ left: Math.max(0, i * w), behavior: 'smooth' });
+      var max = track.scrollWidth - track.clientWidth;
+      var target;
+      if (dir > 0 && track.scrollLeft >= max - 4) target = 0;            // at the end: back to the front
+      else if (dir < 0 && track.scrollLeft <= 4) target = max;           // at the front: jump to the end
+      else target = Math.min(max, Math.max(0, (Math.round(track.scrollLeft / w) + dir) * w));
+      track.scrollTo({ left: target, behavior: 'smooth' });
     }
     prev.onclick = function () { step(-1); }; next.onclick = function () { step(1); };
     function upd() {
-      prev.disabled = track.scrollLeft < 4;
-      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+      var fits = track.scrollWidth <= track.clientWidth + 4;
+      prev.hidden = next.hidden = fits;
     }
     track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
     node.appendChild(prev); node.appendChild(track); node.appendChild(next);
@@ -426,22 +430,24 @@
   window.SHB.mountHome = function () {
     initFavs();
     loadProducts().then(function (all) {
-      var winter = all.filter(function (p) { return p.c.seasons.indexOf('Winter') !== -1 && p.c.seasons.length < 4; });
-      carousel(document.querySelector('[data-carousel="winter"]'), winter.slice(0, 16), 'winter pieces');
+      var used = {};
+      function take(list, n) { var out = []; list.forEach(function (p) { if (out.length < n && !used[p.id]) { used[p.id] = 1; out.push(p); } }); return out; }
+      var winter = take(all.filter(function (p) { return p.c.seasons.indexOf('Winter') !== -1 && p.c.seasons.length < 4; }), 12);
+      carousel(document.querySelector('[data-carousel="winter"]'), winter, 'winter pieces');
+      var newest = take(all.slice().sort(function (a, b) { return a.created < b.created ? 1 : -1; }), 12);
+      carousel(document.getElementById('newFinds'), newest, 'new arrivals');
       var host = document.getElementById('categoryCarousels'); host.innerHTML = '';
       TREE.forEach(function (row) {
-        var items = all.filter(function (p) { return p.c.cat === row[0]; });
+        var items = take(all.filter(function (p) { return p.c.cat === row[0]; }), 12);
         if (!items.length) return;
         var sec = el('div', { 'class': 'cat-row' });
         var head = el('div', { 'class': 'section-head' });
         head.appendChild(el('h2', {}, row[0]));
-        var a = el('a', { href: 'shop.html?cat=' + encodeURIComponent(row[0]) }, 'Shop all ' + row[0].toLowerCase());
-        head.appendChild(a); sec.appendChild(head);
+        head.appendChild(el('a', { href: 'shop.html?cat=' + encodeURIComponent(row[0]) }, 'Shop all ' + row[0].toLowerCase()));
+        sec.appendChild(head);
         var c = el('div', { 'class': 'carousel' }); sec.appendChild(c); host.appendChild(sec);
-        carousel(c, items.slice(0, 16), row[0]);
+        carousel(c, items, row[0]);
       });
-      var nf = document.getElementById('newFinds'); nf.innerHTML = '';
-      all.slice().sort(function (a, b) { return a.created < b.created ? 1 : -1; }).slice(0, 8).forEach(function (p) { nf.appendChild(card(p)); });
       syncFavUI();
     }).catch(function () {
       document.querySelectorAll('.carousel, #newFinds').forEach(function (n) { n.textContent = 'Couldn’t load pieces right now. Please refresh.'; });
